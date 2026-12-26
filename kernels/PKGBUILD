@@ -67,7 +67,7 @@ build() {
   make -j"$(nproc)" LOCALVERSION= bzImage modules
 }
 
-_package-linux-karim() {
+_package-linux-radova-ikaria() {
 
 	pkgdesc="The ${pkgbase} kernel and modules"
 	depends=('coreutils' 'kmod' 'initramfs')
@@ -106,7 +106,7 @@ _package-linux-karim() {
 	rm -f "${modulesdir}"/{source,build}
 }
 
-_package-linux-karim-headers() {
+_package-linux-radova-ikaria-headers() {
 
 	pkgdesc="Headers and scripts for building modules for the ${pkgbase} kernel"
 	
