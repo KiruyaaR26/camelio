@@ -15,9 +15,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container:
-      image: archlinux:base-devel
-      options: --user root
     env:
       GIT_USER: ${{ github.repository_owner || 'radova-core' }}
       GIT_REPO: casteral
