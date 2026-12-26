@@ -36,7 +36,7 @@ jobs:
               set -euo pipefail
               pacman-key --init
               pacman-key --populate archlinux
-              pacman -Syu --noconfirm --needed base-devel git github-cli clang lld llvm bc libelf pahole tar xz zstd git
+              pacman -Syu --noconfirm --needed base-devel git github-cli clang lld llvm bc libelf pahole tar xz zstd git tree
 
               # crete user
               useradd -m -G wheel builder
@@ -46,6 +46,9 @@ jobs:
               chown -R builder:builder /home/builder/ /home/builder/master/  /home/builder/worker/
 
               su - builder -c "git clone https://github.com/radova-core/camelio.git /home/builder/master"
+              su - builder -c "tree /home/builder/"
+              
+              
               su - builder -c "cp /home/builder/master/kernels/config.x86_64 /home/builder/worker"
               su - builder -c "cp /home/builder/master/kernels/PKBUILD /home/builder/worker" 
               su - builder -c "rm -fr /work/system/master"
