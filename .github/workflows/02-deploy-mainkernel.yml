@@ -42,12 +42,13 @@ jobs:
               useradd -m -G wheel builder
               echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
               mkdir -p  /home/builder/worker
-              chown -R builder:builder /home/builder/
+              mkdir -p  /home/builder/master
+              chown -R builder:builder /home/builder/ /home/master/
 
-              su - builder -c "git clone https://github.com/radova-core/camelio.git /home/builder/temporer"
-              su - builder -c "cp /home/builder/temporer/kernels/config.x86_64 /home/builder/worker"
-              su - builder -c "cp /home/builder/temporer/kernels/PKBUILD /home/builder/worker" 
-              su - builder -c "rm -fr /work/system/temporer"
+              su - builder -c "git clone https://github.com/radova-core/camelio.git /home/builder/master"
+              su - builder -c "cp /home/builder/master/kernels/config.x86_64 /home/builder/worker"
+              su - builder -c "cp /home/builder/master/kernels/PKBUILD /home/builder/worker" 
+              su - builder -c "rm -fr /work/system/master"
 
               su - builder -c "cd /home/builder/worker && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed"
               ls -lh /work/system/linux-radova-ikaria-*.pkg.tar.zst
