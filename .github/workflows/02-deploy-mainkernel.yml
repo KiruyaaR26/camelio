@@ -53,8 +53,8 @@ jobs:
               su - builder -c "rm -fr /work/system/master"
 
               su - builder -c "cd /home/builder/worker && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed"
-              ls -lh /work/system/linux-radova-ikaria-*.pkg.tar.zst
-              ls -lh /work/system/system-config-audit.log 2>/dev/null || true
+              ls -lh /home/builder/worker/linux-radova-ikaria-*.pkg.tar.zst
+              ls -lh /home/builder/worker/system-config-audit.log 2>/dev/null || true
             '
 
       - name: 2. Sign Package with GPG
