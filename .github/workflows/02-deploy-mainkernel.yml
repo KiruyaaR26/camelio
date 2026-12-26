@@ -49,7 +49,7 @@ jobs:
               su - builder -c "tree /home/builder/"
               
               su - builder -c "cp /home/builder/master/kernels/config.x86_64 /home/builder/worker"
-              su - builder -c "cp /home/builder/master/kernels/PKBUILD /home/builder/worker" 
+              su - builder -c "cp /home/builder/master/kernels/PKGBUILD /home/builder/worker" 
               su - builder -c "rm -fr /work/system/master"
 
               su - builder -c "cd /home/builder/worker && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed"
