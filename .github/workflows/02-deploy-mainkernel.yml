@@ -96,7 +96,7 @@ jobs:
               --detach-sign --no-armor -o "$sig_file" "$pkg_file"
           done
 
-      - name: 4. Upload Into Repo Release
+      - name: 3. Upload Into Repo Release
         env:
           GH_TOKEN: ${{ secrets.REPO_KEYS }}
         run: |
@@ -122,7 +122,7 @@ jobs:
             --repo "$GIT_USER/$GIT_REPO" \
             --clobber
 
-      - name: 6. Update Package Database
+      - name: 4. Update Package Database
         env:
           GH_TOKEN: ${{ secrets.REPO_KEYS }}
           GPG_PASS: ${{ secrets.PGPG_PASS }}
