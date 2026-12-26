@@ -43,7 +43,7 @@ jobs:
               echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
               mkdir -p  /home/builder/worker
               mkdir -p  /home/builder/master
-              chown -R builder:builder /home/builder/ /home/master/
+              chown -R builder:builder /home/builder/ /home/builder/master/  /home/builder/worker/
 
               su - builder -c "git clone https://github.com/radova-core/camelio.git /home/builder/master"
               su - builder -c "cp /home/builder/master/kernels/config.x86_64 /home/builder/worker"
