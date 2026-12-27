@@ -1,8 +1,8 @@
 base
 base-devel
 wireless-regdb
-linux-radova
-linux-radova-headers
+linux-radova-ikaria
+linux-radova-ikaria-headers
 linux-firmware-other
 linux-firmware
 sof-firmware

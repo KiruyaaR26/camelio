@@ -69,11 +69,11 @@ efibootmgr --create \
         --unicode
 
 cat << 'LIMINE' > /mnt/boot/limine.conf
-timeout: 3
+timeout: 10
 
 /Radova Linux
     protocol: efi
-    path: boot():/EFI/Linux/radova-linux.efi
+    path: boot():/EFI/Linux/radova-linux-ikaria.efi
 LIMINE
 
 mkdir -p /tmp/scan_efi
@@ -113,18 +113,18 @@ install_show_header
 echo "step 19"
 sed -i 's/^HOOKS=.*/HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont plymouth block encrypt filesystems fsck)/' /mnt/etc/mkinitcpio.conf
 mkdir -p /mnt/boot/EFI/Linux
-cat << 'PRESET' > /mnt/etc/mkinitcpio.d/linux-radova.preset
-# mkinitcpio preset file for the 'linux-radova' package (UKI)
+cat << 'PRESET' > /mnt/etc/mkinitcpio.d/linux-radova-ikaria.preset
+# mkinitcpio preset file for the 'linux-radova-ikaria' package (UKI)
 ALL_config="/etc/mkinitcpio.conf"
-ALL_kver="/boot/vmlinuz-linux-radova"
-ALL_kerneldest="/boot/vmlinuz-linux-radova"
+ALL_kver="/boot/vmlinuz-linux-radova-ikaria"
+ALL_kerneldest="/boot/vmlinuz-linux-radova-ikaria"
 
 PRESETS=('default')
 #PRESETS=('default' 'fallback')
 
 #default_config="/etc/mkinitcpio.conf"
 #default_image="/boot/initramfs-linux-radova.img"
-default_uki="/boot/EFI/Linux/radova-linux.efi"
+default_uki="/boot/EFI/Linux/radova-linux-ikaria.efi"
 #default_options="--splash /usr/share/systemd/bootctl/splash-arch.bmp"
 
 #fallback_config="/etc/mkinitcpio.conf"
@@ -333,7 +333,7 @@ else
     echo "Processor not recognized. No additional microcode installed."
 fi
 
-pacstrap -C /etc/pacman-offline.conf /mnt base base-devel wireless-regdb linux-radova linux-radova-headers linux-firmware-other linux-firmware $ucodes \
+pacstrap -C /etc/pacman-offline.conf /mnt base base-devel wireless-regdb linux-radova-ikaria linux-radova-ikaria-headers linux-firmware-other linux-firmware $ucodes \
     wget vim openssh firewalld snapper networkmanager sof-firmware iwd ghostty ghostty-terminfo btrfs-progs limine efibootmgr iptables-nft \
     pipewire papers showtime gst-libav gst-plugins-bad gst-plugins-ugly pipewire-alsa polkit pipewire-jack gtk3 gtk4 pipewire-pulse brightnessctl fastfetch mkinitcpio firefox xdg-desktop-portal-gtk luciole \
     xdg-desktop-portal-gnome noctalia-greeter xwayland-satellite niri noctalia bluez plymouth zsh mpv zram-generator zsh-completions yay
